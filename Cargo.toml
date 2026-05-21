@@ -1,0 +1,17 @@
+[package]
+name = "ddlds"
+version = "0.0.0"
+authors = ["Joel Gilmore <siqpush@github.com>"]
+description = "A `cargo generate` template for quick-starting a procedural macro crate"
+keywords = ["sql", "ddl", "proc_macro", "procmacro"]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+quote = "1"
+proc-macro2 = {version = "1.0.106", features = ["nightly", "span-locations", "proc-macro"]}
+syn = "2.0.117"
+sqlparser = { version = "0.62.0", features = ["visitor"] }
