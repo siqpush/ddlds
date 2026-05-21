@@ -1,8 +1,5 @@
 use crate::dtconv::conv;
-use sqlparser::ast::{
-    ColumnDef, ColumnOption, Expr, Statement, TableFactor, Visitor, VisitorMut,
-};
-use std::cell::{Cell, RefCell};
+use sqlparser::ast::{ColumnDef, ColumnOption, Expr, Statement, TableFactor, Visitor};
 use std::fmt::{Display, Formatter};
 use std::ops::ControlFlow;
 
@@ -44,15 +41,12 @@ struct Field {
 impl Field {
     pub fn new(field: &ColumnDef) -> Self {
         for option in &field.options {
-            match option.option {
-                ColumnOption::NotNull => {
-                    return Self {
-                        name: field.name.to_string(),
-                        data_type: conv(&field.data_type),
-                        nullable: false,
-                    }
-                }
-                _ => {}
+            if option.option == ColumnOption::NotNull {
+                return Self {
+                    name: field.name.to_string(),
+                    data_type: conv(&field.data_type),
+                    nullable: false,
+                };
             }
         }
         Self {

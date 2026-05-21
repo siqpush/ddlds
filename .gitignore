@@ -3,3 +3,4 @@
 Cargo.lock
 /examples/example/target/
 /examples/example/Cargo.lock
+.idea

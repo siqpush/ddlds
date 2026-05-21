@@ -1,35 +1,16 @@
 use sqlparser::ast::{ArrayElemTypeDef, DataType, StructField};
-use std::any::Any;
 pub fn conv(dt: &DataType) -> String {
     match dt {
-        DataType::AnyType => {
-            format!("{}", stringify!(Box<dyn Any>))
-        }
-        DataType::Table(v) => {
-            format!("{}", stringify!(Vec<ColumnDef>))
-        }
-        DataType::NamedTable { name, columns } => name.to_string(),
-        DataType::Character(_) => {
-            format!("{}", stringify!(char))
-        }
-        DataType::Char(_) => {
-            format!("{}", stringify!(char))
-        }
-        DataType::CharacterVarying(_) => {
-            format!("{}", stringify!(char))
-        }
-        DataType::CharVarying(_) => {
-            format!("{}", stringify!(char))
-        }
-        DataType::Varchar(_) => {
-            format!("{}", stringify!(String))
-        }
-        DataType::Nvarchar(_) => {
-            format!("{}", stringify!(String))
-        }
-        DataType::Uuid => {
-            format!("{}", stringify!(Uuid))
-        }
+        DataType::AnyType => stringify!(Box<dyn Any>).to_string(),
+        DataType::Table(_v) => stringify!(Vec<ColumnDef>).to_string(),
+        DataType::NamedTable { name, columns: _ } => name.to_string(),
+        DataType::Character(_) => stringify!(char).to_string(),
+        DataType::Char(_) => stringify!(char).to_string(),
+        DataType::CharacterVarying(_) => stringify!(char).to_string(),
+        DataType::CharVarying(_) => stringify!(char).to_string(),
+        DataType::Varchar(_) => stringify!(String).to_string(),
+        DataType::Nvarchar(_) => stringify!(String).to_string(),
+        DataType::Uuid => stringify!(Uuid).to_string(),
         DataType::CharacterLargeObject(_) => {
             unimplemented!("CharacterLargeObject conversion not yet implemented")
         }
@@ -39,12 +20,8 @@ pub fn conv(dt: &DataType) -> String {
         DataType::Clob(_) => {
             unimplemented!("Clob conversion not yet implemented")
         }
-        DataType::Binary(_) => {
-            format!("{}", stringify!(Vec<u8>))
-        }
-        DataType::Varbinary(_) => {
-            format!("{}", stringify!(Vec<u8>))
-        }
+        DataType::Binary(_) => stringify!(Vec<u8>).to_string(),
+        DataType::Varbinary(_) => stringify!(Vec<u8>).to_string(),
         DataType::Blob(_) => {
             unimplemented!("Blob conversion not yet implemented")
         }
@@ -61,253 +38,88 @@ pub fn conv(dt: &DataType) -> String {
             Some(b) => {
                 format!("[u8; {b}]")
             }
-            None => {
-                format!("{}", stringify!(Vec<u8>))
-            }
+            None => stringify!(Vec<u8>).to_string(),
         },
-        DataType::Numeric(_) => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::Decimal(_) => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::DecimalUnsigned(_) => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::BigNumeric(_) => {
-            format!("{}", stringify!(i128))
-        }
-        DataType::BigDecimal(_) => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::Dec(_) => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::DecUnsigned(_) => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::Float(_) => {
-            format!("{}", stringify!(f32))
-        }
-        DataType::FloatUnsigned(_) => {
-            format!("{}", stringify!(f32))
-        }
-        DataType::TinyInt(_) => {
-            format!("{}", stringify!(i8))
-        }
-        DataType::TinyIntUnsigned(_) => {
-            format!("{}", stringify!(u8))
-        }
-        DataType::UTinyInt => {
-            format!("{}", stringify!(u8))
-        }
-        DataType::Int2(_) => {
-            format!("{}", stringify!(i16))
-        }
-        DataType::Int2Unsigned(_) => {
-            format!("{}", stringify!(u16))
-        }
-        DataType::SmallInt(_) => {
-            format!("{}", stringify!(i16))
-        }
-        DataType::SmallIntUnsigned(_) => {
-            format!("{}", stringify!(u16))
-        }
-        DataType::USmallInt => {
-            format!("{}", stringify!(u16))
-        }
-        DataType::MediumInt(_) => {
-            format!("{}", stringify!(i32))
-        }
-        DataType::MediumIntUnsigned(_) => {
-            format!("{}", stringify!(u32))
-        }
-        DataType::Int(_) => {
-            format!("{}", stringify!(i32))
-        }
-        DataType::Int4(_) => {
-            format!("{}", stringify!(i32))
-        }
-        DataType::Int8(_) => {
-            format!("{}", stringify!(i64))
-        }
-        DataType::Int16 => {
-            format!("{}", stringify!(i128))
-        }
-        DataType::Int32 => {
-            format!("{}", stringify!(i32))
-        }
-        DataType::Int64 => {
-            format!("{}", stringify!(i64))
-        }
-        DataType::Int128 => {
-            format!("{}", stringify!(i128))
-        }
-        DataType::Int256 => {
-            format!("{}", stringify!(i128))
-        }
-        DataType::Integer(_) => {
-            format!("{}", stringify!(i32))
-        }
-        DataType::IntUnsigned(_) => {
-            format!("{}", stringify!(u32))
-        }
-        DataType::Int4Unsigned(_) => {
-            format!("{}", stringify!(u32))
-        }
-        DataType::IntegerUnsigned(_) => {
-            format!("{}", stringify!(u32))
-        }
-        DataType::HugeInt => {
-            format!("{}", stringify!(i128))
-        }
-        DataType::UHugeInt => {
-            format!("{}", stringify!(u128))
-        }
-        DataType::UInt8 => {
-            format!("{}", stringify!(u8))
-        }
-        DataType::UInt16 => {
-            format!("{}", stringify!(u16))
-        }
-        DataType::UInt32 => {
-            format!("{}", stringify!(u32))
-        }
-        DataType::UInt64 => {
-            format!("{}", stringify!(u64))
-        }
-        DataType::UInt64 => {
-            format!("{}", stringify!(u64))
-        }
-        DataType::UInt128 => {
-            format!("{}", stringify!(u128))
-        }
-        DataType::UInt256 => {
-            format!("{}", stringify!(u128))
-        }
-        DataType::BigInt(_) => {
-            format!("{}", stringify!(i128))
-        }
-        DataType::BigIntUnsigned(_) => {
-            format!("{}", stringify!(u128))
-        }
-        DataType::UBigInt => {
-            format!("{}", stringify!(u128))
-        }
-        DataType::Int8Unsigned(_) => {
-            format!("{}", stringify!(u8))
-        }
-        DataType::Signed => {
-            format!("{}", stringify!(i32))
-        }
-        DataType::SignedInteger => {
-            format!("{}", stringify!(i32))
-        }
-        DataType::Unsigned => {
-            format!("{}", stringify!(u32))
-        }
-        DataType::UnsignedInteger => {
-            format!("{}", stringify!(u32))
-        }
-        DataType::Float4 => {
-            format!("{}", stringify!(f32))
-        }
-        DataType::Float32 => {
-            format!("{}", stringify!(f32))
-        }
-        DataType::Float64 => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::Real => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::RealUnsigned => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::Float8 => {
-            format!("{}", stringify!(f8))
-        }
-        DataType::Double(_) => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::DoubleUnsigned(_) => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::DoublePrecision => {
-            format!("{}", stringify!(f64))
-        }
-        DataType::DoublePrecisionUnsigned => {
-            format!("{}", stringify!(u64))
-        }
-        DataType::Bool => {
-            format!("{}", stringify!(bool))
-        }
-        DataType::Boolean => {
-            format!("{}", stringify!(bool))
-        }
-        DataType::Date => {
-            format!("{}", stringify!(chrono::NaiveDate))
-        }
-        DataType::Date32 => {
-            format!("{}", stringify!(i32))
-        }
-        DataType::Time(_, _) => {
-            format!("{}", stringify!(chrono::NaiveTime))
-        }
-        DataType::Datetime(_) => {
-            format!("{}", stringify!(chrono::NaiveDateTime))
-        }
-        DataType::Datetime64(_, _) => {
-            format!("{}", stringify!(chrono::NaiveDateTime))
-        }
-        DataType::Timestamp(_, _) => {
-            format!("{}", stringify!(chrono::NaiveDateTime))
-        }
-        DataType::TimestampNtz(_) => {
-            format!("{}", stringify!(chrono::NaiveDateTime))
-        }
-        DataType::Interval { .. } => {
-            format!("{}", stringify!(chrono::Duration))
-        }
-        DataType::JSON => {
-            format!("{}", stringify!(serde_json::Value))
-        }
-        DataType::JSONB => {
-            format!("{}", stringify!(serde_json::Value))
-        }
-        DataType::Regclass => {
-            format!("{}", stringify!(String))
-        }
-        DataType::Text => {
-            format!("{}", stringify!(String))
-        }
-        DataType::TinyText => {
-            format!("{}", stringify!(String))
-        }
-        DataType::MediumText => {
-            format!("{}", stringify!(String))
-        }
-        DataType::LongText => {
-            format!("{}", stringify!(String))
-        }
-        DataType::String(_) => {
-            format!("{}", stringify!(String))
-        }
-        DataType::FixedString(_) => {
-            format!("{}", stringify!(String))
-        }
-        DataType::Bytea => {
-            format!("{}", stringify!(Vec<u8>))
-        }
-        DataType::Bit(_) => {
-            format!("{}", stringify!(u8))
-        }
-        DataType::BitVarying(_) => {
-            format!("{}", stringify!(u8))
-        }
-        DataType::VarBit(_) => {
-            format!("{}", stringify!(u8))
-        }
+        DataType::Numeric(_) => stringify!(f64).to_string(),
+        DataType::Decimal(_) => stringify!(f64).to_string(),
+        DataType::DecimalUnsigned(_) => stringify!(f64).to_string(),
+        DataType::BigNumeric(_) => stringify!(i128).to_string(),
+        DataType::BigDecimal(_) => stringify!(f64).to_string(),
+        DataType::Dec(_) => stringify!(f64).to_string(),
+        DataType::DecUnsigned(_) => stringify!(f64).to_string(),
+        DataType::Float(_) => stringify!(f32).to_string(),
+        DataType::FloatUnsigned(_) => stringify!(f32).to_string(),
+        DataType::TinyInt(_) => stringify!(i8).to_string(),
+        DataType::TinyIntUnsigned(_) => stringify!(u8).to_string(),
+        DataType::UTinyInt => stringify!(u8).to_string(),
+        DataType::Int2(_) => stringify!(i16).to_string(),
+        DataType::Int2Unsigned(_) => stringify!(u16).to_string(),
+        DataType::SmallInt(_) => stringify!(i16).to_string(),
+        DataType::SmallIntUnsigned(_) => stringify!(u16).to_string(),
+        DataType::USmallInt => stringify!(u16).to_string(),
+        DataType::MediumInt(_) => stringify!(i32).to_string(),
+        DataType::MediumIntUnsigned(_) => stringify!(u32).to_string(),
+        DataType::Int(_) => stringify!(i32).to_string(),
+        DataType::Int4(_) => stringify!(i32).to_string(),
+        DataType::Int8(_) => stringify!(i64).to_string(),
+        DataType::Int16 => stringify!(i128).to_string(),
+        DataType::Int32 => stringify!(i32).to_string(),
+        DataType::Int64 => stringify!(i64).to_string(),
+        DataType::Int128 => stringify!(i128).to_string(),
+        DataType::Int256 => stringify!(i128).to_string(),
+        DataType::Integer(_) => stringify!(i32).to_string(),
+        DataType::IntUnsigned(_) => stringify!(u32).to_string(),
+        DataType::Int4Unsigned(_) => stringify!(u32).to_string(),
+        DataType::IntegerUnsigned(_) => stringify!(u32).to_string(),
+        DataType::HugeInt => stringify!(i128).to_string(),
+        DataType::UHugeInt => stringify!(u128).to_string(),
+        DataType::UInt8 => stringify!(u8).to_string(),
+        DataType::UInt16 => stringify!(u16).to_string(),
+        DataType::UInt32 => stringify!(u32).to_string(),
+        DataType::UInt64 => stringify!(u64).to_string(),
+        DataType::UInt128 => stringify!(u128).to_string(),
+        DataType::UInt256 => stringify!(u128).to_string(),
+        DataType::BigInt(_) => stringify!(i128).to_string(),
+        DataType::BigIntUnsigned(_) => stringify!(u128).to_string(),
+        DataType::UBigInt => stringify!(u128).to_string(),
+        DataType::Int8Unsigned(_) => stringify!(u8).to_string(),
+        DataType::Signed => stringify!(i32).to_string(),
+        DataType::SignedInteger => stringify!(i32).to_string(),
+        DataType::Unsigned => stringify!(u32).to_string(),
+        DataType::UnsignedInteger => stringify!(u32).to_string(),
+        DataType::Float4 => stringify!(f32).to_string(),
+        DataType::Float32 => stringify!(f32).to_string(),
+        DataType::Float64 => stringify!(f64).to_string(),
+        DataType::Real => stringify!(f64).to_string(),
+        DataType::RealUnsigned => stringify!(f64).to_string(),
+        DataType::Float8 => stringify!(f8).to_string(),
+        DataType::Double(_) => stringify!(f64).to_string(),
+        DataType::DoubleUnsigned(_) => stringify!(f64).to_string(),
+        DataType::DoublePrecision => stringify!(f64).to_string(),
+        DataType::DoublePrecisionUnsigned => stringify!(u64).to_string(),
+        DataType::Bool => stringify!(bool).to_string(),
+        DataType::Boolean => stringify!(bool).to_string(),
+        DataType::Date => stringify!(chrono::NaiveDate).to_string(),
+        DataType::Date32 => stringify!(i32).to_string(),
+        DataType::Time(_, _) => stringify!(chrono::NaiveTime).to_string(),
+        DataType::Datetime(_) => stringify!(chrono::NaiveDateTime).to_string(),
+        DataType::Datetime64(_, _) => stringify!(chrono::NaiveDateTime).to_string(),
+        DataType::Timestamp(_, _) => stringify!(chrono::NaiveDateTime).to_string(),
+        DataType::TimestampNtz(_) => stringify!(chrono::NaiveDateTime).to_string(),
+        DataType::Interval { .. } => stringify!(chrono::Duration).to_string(),
+        DataType::JSON => stringify!(serde_json::Value).to_string(),
+        DataType::JSONB => stringify!(serde_json::Value).to_string(),
+        DataType::Regclass => stringify!(String).to_string(),
+        DataType::Text => stringify!(String).to_string(),
+        DataType::TinyText => stringify!(String).to_string(),
+        DataType::MediumText => stringify!(String).to_string(),
+        DataType::LongText => stringify!(String).to_string(),
+        DataType::String(_) => stringify!(String).to_string(),
+        DataType::FixedString(_) => stringify!(String).to_string(),
+        DataType::Bytea => stringify!(Vec<u8>).to_string(),
+        DataType::Bit(_) => stringify!(u8).to_string(),
+        DataType::BitVarying(_) => stringify!(u8).to_string(),
+        DataType::VarBit(_) => stringify!(u8).to_string(),
         DataType::Custom(n, _) => n.to_string(),
         DataType::Array(array_type) => match array_type {
             ArrayElemTypeDef::AngleBracket(v) => format!("Vec<{}>", conv(v)),
@@ -327,16 +139,16 @@ pub fn conv(dt: &DataType) -> String {
                 .join(", ");
             format!("({})", tuple_elements)
         }
-        DataType::Nested(v) => {
+        DataType::Nested(_v) => {
             unimplemented!("Nested type conversion not yet implemented")
         }
-        DataType::Enum(members, bits) => {
+        DataType::Enum(_members, _bits) => {
             unimplemented!("Enum conversion not yet implemented")
         }
         DataType::Set(v) => {
             let set_elements = v
                 .iter()
-                .map(|arg0| conv(&DataType::AnyType))
+                .map(|_arg0| conv(&DataType::AnyType))
                 .collect::<Vec<String>>()
                 .join(", ");
             format!("HashSet<{}>", set_elements)
@@ -350,16 +162,14 @@ pub fn conv(dt: &DataType) -> String {
         DataType::Nullable(v) => {
             format!("Option<{}>", conv(v.as_ref()))
         }
-        DataType::LowCardinality(v) => {
-            conv(v.as_ref())
-        }
+        DataType::LowCardinality(v) => conv(v.as_ref()),
         DataType::Unspecified => {
             unimplemented!("Unspecified type conversion not yet implemented")
         }
         DataType::Trigger => {
             unimplemented!("Trigger type conversion not yet implemented")
         }
-        DataType::GeometricType(v) => {
+        DataType::GeometricType(_v) => {
             unimplemented!("Geometric type conversion not yet implemented")
         }
         DataType::TsVector => {

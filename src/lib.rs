@@ -26,7 +26,7 @@ fn ddlds_impl(_attr: TokenStream2, item: TokenStream2) -> syn::Result<TokenStrea
             return Err(syn::Error::new(
                 e.span(),
                 e.source().map(|v| v.to_string()).unwrap_or(e.to_string()),
-            ))
+            ));
         }
     };
     // the "Create Table ..." expression as a string
@@ -49,12 +49,10 @@ fn ddlds_impl(_attr: TokenStream2, item: TokenStream2) -> syn::Result<TokenStrea
             let _flow = create_stmt.pre_visit_statement(&statement);
         }
         // `CreateStatement` type to_string gives the string representation of the struct statement
-        let code: TokenStream2 = create_stmt.to_string().parse().map_err(|e| {
-            syn::Error::new_spanned(
-                &parsed.expr,
-                format!("{e}"),
-            )
-        })?;
+        let code: TokenStream2 = create_stmt
+            .to_string()
+            .parse()
+            .map_err(|e| syn::Error::new_spanned(&parsed.expr, format!("{e}")))?;
         return Ok(quote! { #code });
     }
     Err(syn::Error::new_spanned(
