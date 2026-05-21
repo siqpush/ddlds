@@ -68,7 +68,7 @@ mod tests {
 
     #[test]
     fn expands_to_expected_tokens() {
-        let item = quote! { const S: &str = "Create Table T1 (id Int, Value String)"; };
+        let item = quote! { const S: &str = "Create Table T1 (id UTinyInt not null, Value Text not null)"; };
 
         let out = ddlds_impl(quote! {}, item);
 
@@ -77,12 +77,9 @@ mod tests {
         let out = out.unwrap();
 
         let expected = quote! {
-            struct Foo {}
-            impl Foo {
-                pub fn new() -> Self { Self {} }
-                pub fn get_name(&self) -> String {
-                    String::from("Create Table T1 (id: Int, Value: String)")
-                }
+            pub struct T1 {
+                id: u8,
+                Value: String
             }
         };
 

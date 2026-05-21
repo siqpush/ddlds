@@ -1,3 +1,8 @@
+/*
+   Parses DDL statements using the datafusion-sqlparser-rs library.
+   Parsed sql statements are attempted to be converted a `CreateStatement`,
+   which is then turned back into code via its display implementation and then quoted.
+*/
 use crate::dtconv::conv;
 use sqlparser::ast::{ColumnDef, ColumnOption, Expr, Statement, TableFactor, Visitor};
 use std::fmt::{Display, Formatter};
