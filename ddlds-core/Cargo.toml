@@ -1,0 +1,13 @@
+[package]
+name = "ddlds-core"
+version = "0.0.0"
+authors = ["Joel Gilmore <siqpush@github.com>"]
+description = "Core DDL-to-Rust conversion logic for the ddlds proc-macro"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+quote = "1"
+proc-macro2 = { version = "1.0.106", features = [] }
+syn = { version = "2.0.117" , features = ["full"]}
+sqlparser = { version = "0.62.0", features = ["visitor"] }

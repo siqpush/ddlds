@@ -1,3 +1,6 @@
+[workspace]
+members = ["ddlds-core"]
+
 [package]
 name = "ddlds"
 version = "0.0.0"
@@ -11,7 +14,12 @@ license = "MIT OR Apache-2.0"
 proc-macro = true
 
 [dependencies]
+ddlds-core = { path = "ddlds-core" }
+
+[dev-dependencies]
+criterion = "0.8.2"
 quote = "1"
-proc-macro2 = {version = "1.0.106", features = ["nightly", "span-locations", "proc-macro"]}
-syn = "2.0.117"
-sqlparser = { version = "0.62.0", features = ["visitor"] }
+
+[[bench]]
+name = "bench"
+harness = false
