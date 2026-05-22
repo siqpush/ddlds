@@ -56,7 +56,7 @@ impl Field {
                 return Self {
                     name: field.name.to_string(),
                     data_type: conv(&field.data_type).to_string(),
-                    nullable: false,
+                    nullable: true,
                 };
             }
         }
@@ -71,14 +71,14 @@ impl Field {
 impl Visitor for CreateStatement {
     type Break = ();
     fn pre_visit_statement(&mut self, _statement: &Statement) -> ControlFlow<Self::Break> {
-        if let Statement::CreateTable(create_statement) = _statement {
-            if let Some(name) = create_statement.name.0.first() {
-                let mut table = Table::new(name);
-                for column in &create_statement.columns {
-                    table.add_field(Field::new(column));
-                }
-                self.tables.push(table);
+        if let Statement::CreateTable(create_statement) = _statement
+            && let Some(name) = create_statement.name.0.first()
+        {
+            let mut table = Table::new(name);
+            for column in &create_statement.columns {
+                table.add_field(Field::new(column));
             }
+            self.tables.push(table);
         }
         ControlFlow::Break(())
     }

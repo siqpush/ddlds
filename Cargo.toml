@@ -1,6 +1,5 @@
 [workspace]
 members = ["ddlds-core"]
-exclude = ["examples"]
 
 [package]
 name = "ddlds"
