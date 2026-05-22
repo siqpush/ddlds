@@ -15,7 +15,6 @@ license = "MIT OR Apache-2.0"
 proc-macro = true
 
 [dependencies]
-proc-macro2 = { version = "1.0.106", features = ["nightly", "span-locations", "proc-macro"] }
 ddlds-core = { path = "ddlds-core" }
 
 [dev-dependencies]

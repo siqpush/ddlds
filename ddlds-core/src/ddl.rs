@@ -4,7 +4,7 @@
    which is then turned back into code via its display implementation and then quoted.
 */
 use crate::dtconv::conv;
-use sqlparser::ast::{ColumnDef, ColumnOption, Expr, Statement, TableFactor, Visitor};
+use sqlparser::ast::{ColumnDef, ColumnOption, Statement, Visitor};
 use std::fmt::{Display, Formatter};
 use std::ops::ControlFlow;
 

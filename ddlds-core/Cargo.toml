@@ -8,6 +8,6 @@ license = "MIT OR Apache-2.0"
 
 [dependencies]
 quote = "1"
-proc-macro2 = { version = "1.0.106", features = ["nightly", "span-locations", "proc-macro"] }
+proc-macro2 = { version = "1.0.106", features = [] }
 syn = "2.0.117"
 sqlparser = { version = "0.62.0", features = ["visitor"] }
