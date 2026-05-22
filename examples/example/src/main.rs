@@ -1,12 +1,9 @@
-use ddlds::*;
+use ddlds::ddlds;
 
-#[ddlds]
-const S: &str = "Create Table T1 (id int not null, Value varchar(10) null);";
+// `label` has no `null`/`not null`, so it becomes `Option<String>`.
+ddlds!("Create Table T1 (id Int not null, label Text)");
 
 fn main() {
-    let _t1 = T1 {
-        id: 1,
-        Value: None,
-    };
-
+    let t1 = T1 { id: 1, label: None };
+    println!("id={}, label={:?}", t1.id, t1.label);
 }

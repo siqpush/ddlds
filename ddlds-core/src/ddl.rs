@@ -49,14 +49,20 @@ impl Field {
             if option.option == ColumnOption::NotNull {
                 return Self {
                     name: field.name.to_string(),
-                    data_type: conv(&field.data_type),
+                    data_type: conv(&field.data_type).to_string(),
+                    nullable: false,
+                };
+            } else if option.option == ColumnOption::Null {
+                return Self {
+                    name: field.name.to_string(),
+                    data_type: conv(&field.data_type).to_string(),
                     nullable: false,
                 };
             }
         }
         Self {
             name: field.name.to_string(),
-            data_type: conv(&field.data_type),
+            data_type: conv(&field.data_type).to_string(),
             nullable: true,
         }
     }
@@ -64,31 +70,9 @@ impl Field {
 
 impl Visitor for CreateStatement {
     type Break = ();
-
-    fn pre_visit_table_factor(&mut self, _table_factor: &TableFactor) -> ControlFlow<Self::Break> {
-        println!("Pre-visiting table factor: {:?}", _table_factor);
-        ControlFlow::Continue(())
-    }
-
-    fn post_visit_table_factor(&mut self, _table_factor: &TableFactor) -> ControlFlow<Self::Break> {
-        println!("Post-visiting table factor: {:?}", _table_factor);
-        ControlFlow::Continue(())
-    }
-
-    fn pre_visit_expr(&mut self, _expr: &Expr) -> ControlFlow<Self::Break> {
-        println!("Pre-visiting expression: {:?}", _expr);
-        ControlFlow::Continue(())
-    }
-
-    fn post_visit_expr(&mut self, _expr: &Expr) -> ControlFlow<Self::Break> {
-        println!("Post-visiting expression: {:?}", _expr);
-        ControlFlow::Continue(())
-    }
-
     fn pre_visit_statement(&mut self, _statement: &Statement) -> ControlFlow<Self::Break> {
         if let Statement::CreateTable(create_statement) = _statement {
-            assert_eq!(create_statement.name.0.len(), 1);
-            for name in &create_statement.name.0 {
+            if let Some(name) = create_statement.name.0.first() {
                 let mut table = Table::new(name);
                 for column in &create_statement.columns {
                     table.add_field(Field::new(column));
@@ -96,12 +80,7 @@ impl Visitor for CreateStatement {
                 self.tables.push(table);
             }
         }
-        ControlFlow::Continue(())
-    }
-
-    fn post_visit_statement(&mut self, _statement: &Statement) -> ControlFlow<Self::Break> {
-        println!("Post-visiting statement: {:?}", _statement);
-        ControlFlow::Continue(())
+        ControlFlow::Break(())
     }
 }
 
@@ -148,7 +127,7 @@ mod test_display {
     fn sample_field() -> Field {
         let mut field = Field::default();
         field.name = "id".to_string();
-        field.data_type = conv(&DataType::Int(Some(2)));
+        field.data_type = conv(&DataType::Int(Some(2))).to_string();
         field.nullable = false;
         field
     }
@@ -156,7 +135,7 @@ mod test_display {
     fn sample_field_is_null() -> Field {
         let mut field = Field::default();
         field.name = "id".to_string();
-        field.data_type = conv(&DataType::Int(Some(2)));
+        field.data_type = conv(&DataType::Int(Some(2))).to_string();
         field.nullable = true;
         field
     }
